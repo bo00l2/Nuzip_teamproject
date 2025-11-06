@@ -1,0 +1,97 @@
+/* 전체 메모 영역 */
+.memoContainer {
+  display: flex;
+  flex-direction: column;
+  background-color: #fffef5;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 20px;
+  width: 100%;
+  max-width: 600px; /* 너무 넓어지지 않게 */
+  margin: 0 auto;
+  height: 80vh; /* 화면 높이에 맞게 */
+  overflow: hidden; /* 전체 스크롤 대신 내부 스크롤 영역만 */
+}
+
+/* 내부 스크롤 영역 (메모 목록을 감쌀 div) */
+.memoScrollArea {
+  flex: 1;
+  overflow-y: auto;
+  margin-top: 10px;
+  padding-right: 8px;
+}
+
+/* 입력창 */
+/* .memoInput {
+  width: 90%;
+  min-height: 120px;
+  resize: none;
+  background: #fff9c4;
+  border: 2px solid #fbc02d;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 15px;
+  color: #333;
+  outline: none;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: 0.2s;
+} */
+
+.memoInput:focus {
+  border-color: #fdd835;
+  background: #fffde7;
+}
+
+/* 저장 버튼 */
+.memoButton {
+  margin-top: 10px;
+  background-color: #fdd835;
+  color: #333;
+  font-weight: bold;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.memoButton:hover {
+  background-color: #fbc02d;
+}
+
+/* 메모 아이템 */
+.memoItem {
+  background: #fff9c4;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.memoContent {
+  flex: 1;
+  margin-right: 10px;
+  color: #333;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.memoButton:hover {
+  background-color: #ffca28;
+}
+
+.memoButton:active {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.memoButton:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.memo-content {
+  white-space: pre-wrap;
+}
