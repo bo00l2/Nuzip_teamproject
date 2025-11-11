@@ -36,7 +36,7 @@ export default function ScrapPage() {
   }, [scraps, setScraps]);
 
   return (
-    <div className="flex h-screen">
+    <div className="flex h-screen w-screen bg-gray-100">
       {/* 왼쪽: 스크랩 목록 */}
       <div className="w-1/4 border-r bg-gray-100 p-4 overflow-y-auto">
         <h2 className="text-xl font-bold mb-4">📑 스크랩 목록</h2>
@@ -54,12 +54,13 @@ export default function ScrapPage() {
               {article.title}
             </li>
           ))}
+          ~
         </ul>
       </div>
 
       {/* 오른쪽: 기사 + 메모 */}
       <div className="flex-1">
-        <ScrapView article={selectedArticle} />
+        <ScrapView article={selectedArticle} />~
       </div>
     </div>
   );

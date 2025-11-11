@@ -28,8 +28,8 @@ const deleteMemo = (id) => {
 // scrapId가 유효한 DB ID(1 이상의 숫자)인지 확인
 const isValidId = (id) => id && typeof id === "number" && id > 0;
 
-export default function MemoPane() {
-  const scrapId = 1;
+export default function MemoPane({newsId}) {
+  const scrapId = newsId;
 
 
   const [memos, setMemos] = useState([]);

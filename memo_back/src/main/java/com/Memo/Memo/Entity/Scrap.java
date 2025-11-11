@@ -31,8 +31,9 @@ public class Scrap {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
+    // 하나의 Scrap은 여러 개의 Memo를 가질 수 있음.
     @OneToMany(mappedBy = "scrap", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Memo> memos = new ArrayList<>(); // ✅ 리스트 초기화 필수!!
+    private List<Memo> memos = new ArrayList<>();  // 이 Scrap에 연결된 Memo 목록 (컬렉션 초기화 필수!)
 
 
     @PrePersist
@@ -42,7 +43,7 @@ public class Scrap {
     }
 
 
-    @PreUpdate
+    @PreUpdate // 엔티티가 db에 업데이트 되기 전에 실행되는 메서드
     public void onUpdate() {
         this.updatedAt = LocalDateTime.now();
     }

@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
 public class ScrapService {
     private final ScrapRepository scrapRepository;
 
-    // 스크랩 추가
+    // 스크랩 추가(저장)
     public ScrapResponse createScrap(ScrapRequest request){
         Scrap scrap = Scrap.builder()
                 .userId(request.userId())
@@ -33,13 +33,14 @@ public class ScrapService {
 
     // 사용자별 스크랩 조회
     public List<ScrapResponse> getScrapsByUser(String userId) {
+        // Repository의 쿼리 메서드를 사용하여 특정 userId가 작성한 스크랩을 최신순으로 조회
         return scrapRepository.findByUserIdOrderByCreatedAtDesc(userId)
                 .stream()
-                .map(this::toResponse)
-                .collect(Collectors.toList());
+                .map(this::toResponse) // 각 Scrap 엔티티를 ScrapResponse DTO로 변환
+                .collect(Collectors.toList()); // 변환된 DTO 목록을 List로 수집하여 반환
     }
 
-    // 단일 스크랩 조회
+    // 단일 스크랩 상세 조회
     public ScrapResponse getScraps(Long id) {
         Scrap scrap = scrapRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Scrap not found"));
